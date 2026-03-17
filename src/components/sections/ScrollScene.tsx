@@ -138,19 +138,44 @@ export function ScrollScene() {
       isMobile: "(max-width: 1023px)",
     }, () => {
       
-      // Instead of an animated object, we update the target frame directly based on scroll progress
+      // Progress-based Timeline handling layout scales and HUD
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: triggerRef.current,
           start: "top top",
           end: "bottom bottom", // Tie to the full height of the wrapper
-          scrub: false, // We disable native GSAP scrub, because our rAF loop handles lerped scrubbing
+          scrub: false, 
           pin: containerRef.current, 
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            // Map the scroll progress (0-1) to the total frame count
+            // 1. Map the scroll progress (0-1) to the total frame count
             frames.target = self.progress * (SEQUENCE_CONFIG.frameCount - 1);
+            
+            // 2. HUD Fading logic (fade in early, fade out late)
+            const hudGroup = containerRef.current?.querySelector('.hud-overlay');
+            if (hudGroup) {
+               if (self.progress > 0.05 && self.progress < 0.9) {
+                 gsap.to(hudGroup, { opacity: 1, duration: 0.5 });
+               } else {
+                 gsap.to(hudGroup, { opacity: 0, duration: 0.5 });
+               }
+            }
+
+            // 3. Canvas Parallax Exit (Scale down and push back as it ends)
+            if (self.progress > 0.85) {
+               // Map 0.85-1.0 progress to a scale from 1 down to 0.95
+               const outProgress = (self.progress - 0.85) / 0.15;
+               const targetScale = 1 - (0.05 * outProgress);
+               const targetBorder = 2 * outProgress; // 0vw to 2vw
+               
+               gsap.set(canvasRef.current, { 
+                  scale: targetScale, 
+                  borderRadius: `${targetBorder}vw` 
+               });
+            } else {
+               gsap.set(canvasRef.current, { scale: 1, borderRadius: "0px" });
+            }
           }
         }
       });
@@ -200,7 +225,7 @@ export function ScrollScene() {
         />
 
         {/* Dynamic HUD Overlays (Scroll triggered text phases) */}
-        <div className="absolute inset-0 pointer-events-none flex flex-col justify-end p-8 lg:p-16 z-20">
+        <div className="hud-overlay absolute inset-0 pointer-events-none flex flex-col justify-end p-8 lg:p-16 z-20 opacity-0 will-change-opacity">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full border-t border-white/10 pt-8">
                <div className="flex flex-col gap-2">
                  <span className="text-zinc-600 font-body text-[10px] tracking-widest uppercase">Phase</span>

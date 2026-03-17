@@ -19,36 +19,52 @@ export function Hero({ className }: { className?: string }) {
 
     const chars = headlineRef.current.querySelectorAll('.char');
     
-    // Optimized Timeline for Hero Entrance
     const context = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: ANIMATION_CONFIG.ease } });
+      // 1. Entrance Timeline (Awwwards-style Snap)
+      const tl = gsap.timeline();
 
       tl.fromTo(
         chars,
         {
           opacity: 0,
-          y: 60,
-          filter: 'blur(15px)',
-          rotationX: 20,
+          y: 80,
+          filter: 'blur(20px)',
+          rotationX: 30,
         },
         {
           opacity: 1,
           y: 0,
           filter: 'blur(0px)',
           rotationX: 0,
-          duration: 2.5,
-          stagger: 0.08, // Enhanced stagger tight timing
-          transformOrigin: "50% 50% -100px", // More 3D feel
-          force3D: true, // Hardware acceleration
-          ease: "expo.out" // More aggressive ease for premium feel
+          duration: 2.4,
+          stagger: 0.08, 
+          transformOrigin: "50% 50% -100px", 
+          force3D: true, 
+          ease: "expo.out" // More aggressive snap for premium feel
         }
       )
       .fromTo(
         scrollPromptRef.current,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 1.5, pointerEvents: 'auto' },
-        "-=1.5"
+        { opacity: 0, scale: 0.9 },
+        { opacity: 1, scale: 1, duration: 1.5, pointerEvents: 'auto', ease: "power2.out" },
+        "-=1.2"
       );
+
+      // 2. Parallax Exit Timeline (Scroll-linked depth)
+      gsap.to([headlineRef.current, scrollPromptRef.current], {
+        y: -150,
+        opacity: 0,
+        filter: 'blur(10px)',
+        scale: 0.95,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        }
+      });
+      
     }, containerRef);
 
     return () => context.revert();
@@ -67,10 +83,9 @@ export function Hero({ className }: { className?: string }) {
       {/* Dynamic Background Visuals */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gold-muted/5 via-[#1a1a1a] to-[#1a1a1a] pointer-events-none opacity-40 lg:opacity-70" />
 
-      {/* Hero Headline */}
       <h1 
         ref={headlineRef}
-        className="relative z-10 flex flex-wrap justify-center gap-x-[0.3em] lg:gap-x-[0.5em] text-4xl sm:text-5xl md:text-7xl lg:text-[7.5vw] font-heading font-black tracking-tight lg:tracking-ultra-wide text-transparent bg-clip-text bg-gradient-to-b from-white to-gold-light uppercase text-center perspective-1000"
+        className="relative z-10 flex flex-wrap justify-center gap-x-[0.3em] lg:gap-x-[0.5em] text-4xl sm:text-5xl md:text-7xl lg:text-[7.5vw] font-heading font-black tracking-tighter lg:tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-white/90 to-gold-light uppercase text-center perspective-1000 will-change-transform"
       >
         {headlineText.split(' ').map((word, wordIdx) => (
           <span key={wordIdx} className="inline-block whitespace-nowrap overflow-hidden py-2 px-1">
@@ -84,11 +99,11 @@ export function Hero({ className }: { className?: string }) {
       </h1>
 
       {/* Decorative Line */}
-      <div className="mt-6 lg:mt-12 w-24 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent opacity-50" />
+      <div className="mt-6 lg:mt-12 w-24 h-[1px] bg-gradient-to-r from-transparent via-gold-muted/50 to-transparent opacity-50" />
 
       <p 
         ref={scrollPromptRef}
-        className="mt-12 lg:mt-16 text-gold/60 font-body text-[10px] lg:text-xs tracking-[0.6em] uppercase animate-pulse select-none opacity-0"
+        className="mt-12 lg:mt-16 text-gold/60 font-body text-[10px] lg:text-xs tracking-[0.8em] lg:tracking-[1em] uppercase select-none opacity-0 will-change-transform"
       >
         Scroll to explore experience
       </p>

@@ -43,8 +43,9 @@ export default function Home() {
             EXPERIENCE
           </h2>
 
-          <div className="mt-8 lg:mt-16 relative z-20 group cursor-pointer border border-gold-muted/30 hover:border-gold-light/80 transition-all duration-700 px-12 py-6 lg:px-20 lg:py-8 rounded-full bg-gold-light/[0.02] backdrop-blur-md">
-            <span className="text-gold-muted font-body text-[10px] lg:text-sm tracking-[0.5em] lg:tracking-[1em] uppercase group-hover:text-gold-light group-hover:tracking-[1.2em] transition-all duration-700 ease-out">
+          <div className="mt-8 lg:mt-16 relative z-20 group cursor-pointer px-12 py-6 lg:px-20 lg:py-8 rounded-full bg-gold-light/[0.02] backdrop-blur-md overflow-hidden transition-all duration-700 hover:bg-gold-light/[0.05] hover:scale-105 hover:shadow-[0_0_40px_rgba(212,175,55,0.1)]">
+            <div className="absolute inset-0 border border-gold-muted/30 rounded-full group-hover:border-gold-light/80 transition-all duration-700" />
+            <span className="relative z-10 text-gold-muted font-body text-[10px] lg:text-sm tracking-[0.5em] lg:tracking-[1em] uppercase group-hover:text-gold-light group-hover:tracking-[1.2em] transition-all duration-700 ease-out">
                 JOIN THE FUTURE
             </span>
           </div>
