@@ -13,8 +13,14 @@ export const ANIMATION_CONFIG = {
 };
 
 export const STATS_DATA = [
-  { label: 'Success Rate', value: '98%', id: 'stat-success' },
-  { label: 'Active Users', value: '120K+', id: 'stat-users' },
-  { label: 'Avg Rating', value: '4.9', id: 'stat-rating' },
-  { label: 'Support', value: '24/7', id: 'stat-support' },
+  { label: 'Performance Boost', value: '98%', id: 'stat-success' },
+  { label: 'Global Users', value: '120K+', id: 'stat-users' },
+  { label: 'Design Rating', value: '4.9', id: 'stat-rating' },
+  { label: 'Premium Support', value: '24/7', id: 'stat-support' },
 ];
+
+export const SEQUENCE_CONFIG = {
+  frameCount: 240,
+  path: '/images/car-sequence/',
+  extension: '.jpg',
+};

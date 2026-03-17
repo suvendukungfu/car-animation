@@ -1,66 +1,54 @@
-# ITZ FIZZ | Premium Scroll Experience
+# LUXURY SCROLL ENGINE | Premium Animation Lab
 
-A high-end, scroll-driven hero section animation built for high performance and visual excellence.
+A high-end, 60FPS canvas-based scroll-driven hero section animation built for visual excellence, mimicking cinematic video playback using an image sequence.
+
+## 📘 Lab Manual Workflow Integration
+
+This project is configured to accept assets generated from the standard No-Code / Low-Code lab pipeline:
+1. **Google Whisk** -> Generate base visual concepts.
+2. **Grok** -> Generate video sequence of the car animation.
+3. **EZGif** -> Convert video to 30 FPS image frames (`1.jpg` -> `240.jpg`).
+4. **Antigravity (This Codebase)** -> High-performance rendering engine.
+5. **Netlify / Vercel** -> Final Deployment.
 
 ## 🚀 Tech Stack
 
 - **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
-- **Animation**: [GSAP (GreenSock Animation Platform)](https://gsap.com/)
-- **Scroll Logic**: [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
-- **Smooth Scroll**: [Lenis](https://lenis.darkroom.engineering/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Asset**: Custom AI-generated futuristic car render.
+- **Animation Engine**: HTML5 `<canvas>` + `devicePixelRatio` scaling
+- **Scroll Logic**: [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) with scrub
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) (Custom Luxury Gold Theme)
 
-## ✨ Key Features
+## 🎨 Asset Loading Instructions
 
-- **Staggered Intro Animation**: Character-by-character reveals for the headline.
-- **Scroll-Driven Parallax**: High-performance "car move" scene tied to scroll progress.
-- **Section Pinning**: Central visual is pinned while scrolling through the scene.
-- **Glassmorphism**: Modern UI elements with subtle blurs and dark themes.
-- **Responsive Design**: Optimized for mobile, desktop, and tablets.
+**CRITICAL**: You must place your generated image sequence frames in the following directory before running the site:
+`public/images/car-sequence/`
+
+Ensure the naming format is exactly `1.jpg`, `2.jpg`, `3.jpg`, up to `240.jpg`. 
+(To adjust the total frame count, edit `SEQUENCE_CONFIG` in `src/lib/constants.ts`).
 
 ## 🛠️ Getting Started
 
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
+1. Clone the repository and navigate into the folder.
+2. Place your image sequence frames into the appropriate `public/` directory.
+3. Install dependencies:
    ```bash
-   git clone [your-repo-url]
-   cd itz-fizz
-   ```
-
-2. Install dependencies:
-   ```bash
+    # Fix potential local permission issues first if hitting EPERM:
+    # rm -rf node_modules package-lock.json
    npm install
    ```
-
-3. Start the development server:
+4. Start the development server:
    ```bash
    npm run dev
    ```
 
-4. Build for production:
-   ```bash
-   npm run build
-   ```
+## 🌐 WordPress / Elementor Integration
 
-## 📂 Project Structure
+A vanilla HTML/JS version of the core Canvas scroll logic has been generated for non-React websites.
+Check the `/wordpress-version/index.html` file. You can paste the designated blocks directly into an Elementor "Custom HTML" widget or a Gutenberg block to achieve the exact same 60FPS high-fidelity scroll effect on WordPress.
 
-- `src/components/sections`: Contains the core animation components (`Hero.tsx`, `Stats.tsx`, `ScrollScene.tsx`).
-- `src/components/ui`: UI-related components like `SmoothScroll.tsx`.
-- `public/images/`: Assets used in animations.
+## ✨ Key Features
 
-## 🎨 Animation Details
-
-- **Hero**: Uses `gsap.timeline()` for entry reveals.
-- **ScrollScene**: Uses `ScrollTrigger` with `scrub: 1.5` for a momentum-based, natural scroll feel.
-- **SmoothScroll**: Implemented via Lenis to ensure consistent feel across all platforms.
-
-
-Developed with ❤️ for premium web experiences.
+- **Preloader Engine**: Automatically pre-caches image frames before animation starts to prevent flickering.
+- **Scroll-Driven Canvas**: High-performance "video-like" scrub tied perfectly to scroll progress.
+- **Aesthetic Overhaul**: Implemented a dark theme with metallic gold gradients and abstract glassmorphism for an Awwwards-level luxury feel.
+- **Responsive Sizing**: The canvas recalculates dimensions strictly bound to `devicePixelRatio` to stay crisp on retina displays (Mobile + Desktop).

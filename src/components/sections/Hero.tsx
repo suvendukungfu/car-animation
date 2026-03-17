@@ -64,12 +64,12 @@ export function Hero({ className }: { className?: string }) {
       )}
     >
       {/* Dynamic Background Visuals */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900/40 via-background to-background pointer-events-none opacity-40 lg:opacity-60" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gold-muted/10 via-background to-background pointer-events-none opacity-40 lg:opacity-70" />
 
       {/* Hero Headline */}
       <h1 
         ref={headlineRef}
-        className="relative z-10 flex flex-wrap justify-center gap-x-[0.3em] lg:gap-x-[0.5em] text-4xl sm:text-5xl md:text-7xl lg:text-[7.5vw] font-heading font-black tracking-tight lg:tracking-ultra-wide text-white uppercase text-center perspective-1000"
+        className="relative z-10 flex flex-wrap justify-center gap-x-[0.3em] lg:gap-x-[0.5em] text-4xl sm:text-5xl md:text-7xl lg:text-[7.5vw] font-heading font-black tracking-tight lg:tracking-ultra-wide text-transparent bg-clip-text bg-gradient-to-b from-white to-gold-light uppercase text-center perspective-1000"
       >
         {headlineText.split(' ').map((word, wordIdx) => (
           <span key={wordIdx} className="inline-block whitespace-nowrap overflow-hidden py-2 px-1">
@@ -83,11 +83,11 @@ export function Hero({ className }: { className?: string }) {
       </h1>
 
       {/* Decorative Line */}
-      <div className="mt-6 lg:mt-12 w-24 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      <div className="mt-6 lg:mt-12 w-24 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent opacity-50" />
 
       <p 
         ref={scrollPromptRef}
-        className="mt-12 lg:mt-16 text-zinc-500 font-body text-[10px] lg:text-xs tracking-[0.6em] uppercase animate-pulse select-none opacity-0"
+        className="mt-12 lg:mt-16 text-gold/60 font-body text-[10px] lg:text-xs tracking-[0.6em] uppercase animate-pulse select-none opacity-0"
       >
         Scroll to explore experience
       </p>

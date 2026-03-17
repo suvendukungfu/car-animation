@@ -9,8 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#0a0a0a",
-        foreground: "#ededed",
+        background: "#030303",
+        foreground: "#f4f4f5",
+        gold: {
+          DEFAULT: "#d4af37",
+          muted: "#aa8623",
+          light: "#f9f1d8",
+        },
         accent: {
           DEFAULT: "#ffffff",
           muted: "#a1a1aa",

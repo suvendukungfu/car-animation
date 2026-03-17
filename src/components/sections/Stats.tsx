@@ -70,23 +70,23 @@ export function Stats({ className }: { className?: string }) {
               ref={(el) => { itemsRef.current[idx] = el; }}
               className="flex flex-col gap-4 group cursor-default p-4 hover:bg-white/[0.02] rounded-2xl transition-all duration-500 will-change-transform"
             >
-              <span className="text-6xl md:text-7xl lg:text-8xl font-heading font-black text-white/90 tracking-tighter group-hover:text-white transition-colors">
+              <span className="text-6xl md:text-7xl lg:text-8xl font-heading font-black text-transparent bg-clip-text bg-gradient-to-br from-gold-light to-gold-muted tracking-tighter group-hover:text-gold-light transition-colors">
                 {stat.value}
               </span>
-              <span className="text-zinc-600 font-body text-[10px] md:text-xs tracking-[0.4em] uppercase group-hover:text-zinc-400 transition-colors">
+              <span className="text-zinc-500 font-body text-[10px] md:text-xs tracking-[0.4em] uppercase group-hover:text-gold-muted transition-colors">
                 {stat.label}
               </span>
               
               {/* Highlight Underline for aesthetics */}
-              <div className="mx-auto w-0 group-hover:w-16 h-[2px] bg-white transition-all duration-500 ease-out mt-4" />
+              <div className="mx-auto w-0 group-hover:w-16 h-[2px] bg-gold-muted transition-all duration-500 ease-out mt-4" />
             </div>
           ))}
         </div>
       </div>
 
       {/* Modern Background Accents for depth */}
-      <div className="absolute top-0 right-0 w-[500px] h-full bg-blue-500/5 blur-[120px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[300px] bg-white/[0.02] blur-[150px] pointer-events-none rounded-full" />
+      <div className="absolute top-0 right-0 w-[500px] h-full bg-gold-muted/5 blur-[120px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[300px] bg-gold-light/[0.02] blur-[150px] pointer-events-none rounded-full" />
     </section>
   );
 }
