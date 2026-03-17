@@ -1,39 +1,56 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { cn } from '@/lib/utils';
+import { ANIMATION_CONFIG } from '@/lib/constants';
 
-interface HeroProps {
-  className?: string;
-}
-
-export function Hero({ className }: HeroProps) {
+/**
+ * PRODUCTION-LEVEL HERO SECTION
+ * Clean-reveals with GSAP staggered effects and 60fps performance optimizations.
+ */
+export function Hero({ className }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
+  const scrollPromptRef = useRef<HTMLParagraphElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!headlineRef.current) return;
 
     const chars = headlineRef.current.querySelectorAll('.char');
     
-    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    // Optimized Timeline for Hero Entrance
+    const context = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: ANIMATION_CONFIG.ease } });
 
-    tl.fromTo(
-      chars,
-      {
-        opacity: 0,
-        y: 40,
-        filter: 'blur(10px)',
-      },
-      {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 2.3,
-        stagger: 0.1,
-      }
-    );
+      tl.fromTo(
+        chars,
+        {
+          opacity: 0,
+          y: 60,
+          filter: 'blur(15px)',
+          rotationX: 20,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          rotationX: 0,
+          duration: 2.5,
+          stagger: ANIMATION_CONFIG.stagger,
+          transformOrigin: "50% 50% -100px", // More 3D feel
+          force3D: true, // Hardware acceleration
+        }
+      )
+      .fromTo(
+        scrollPromptRef.current,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 1.5, pointerEvents: 'auto' },
+        "-=1.5"
+      );
+    }, containerRef);
+
+    return () => context.revert();
   }, []);
 
   const headlineText = "WELCOME ITZ FIZZ";
@@ -42,21 +59,22 @@ export function Hero({ className }: HeroProps) {
     <section 
       ref={containerRef}
       className={cn(
-        "relative h-screen flex flex-col items-center justify-center overflow-hidden bg-background",
+        "relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-background px-6 pt-12 pb-24 lg:pt-0 lg:pb-0",
         className
       )}
     >
-      {/* Background Gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900 via-background to-background opacity-50" />
+      {/* Dynamic Background Visuals */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900/40 via-background to-background pointer-events-none opacity-40 lg:opacity-60" />
 
+      {/* Hero Headline */}
       <h1 
         ref={headlineRef}
-        className="relative z-10 flex flex-wrap justify-center gap-x-[0.5em] text-4xl md:text-6xl lg:text-8xl font-heading font-black tracking-ultra-wide text-white uppercase"
+        className="relative z-10 flex flex-wrap justify-center gap-x-[0.3em] lg:gap-x-[0.5em] text-4xl sm:text-5xl md:text-7xl lg:text-[7.5vw] font-heading font-black tracking-tight lg:tracking-ultra-wide text-white uppercase text-center perspective-1000"
       >
         {headlineText.split(' ').map((word, wordIdx) => (
-          <span key={wordIdx} className="inline-block whitespace-nowrap">
+          <span key={wordIdx} className="inline-block whitespace-nowrap overflow-hidden py-2 px-1">
             {word.split('').map((char, charIdx) => (
-              <span key={charIdx} className="char inline-block">
+              <span key={charIdx} className="char inline-block will-change-transform">
                 {char}
               </span>
             ))}
@@ -64,9 +82,22 @@ export function Hero({ className }: HeroProps) {
         ))}
       </h1>
 
-      <p className="mt-8 text-accent-muted font-body text-sm md:text-base tracking-widest uppercase animate-pulse">
-        Scroll to explore
+      {/* Decorative Line */}
+      <div className="mt-6 lg:mt-12 w-24 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+      <p 
+        ref={scrollPromptRef}
+        className="mt-12 lg:mt-16 text-zinc-500 font-body text-[10px] lg:text-xs tracking-[0.6em] uppercase animate-pulse select-none opacity-0"
+      >
+        Scroll to explore experience
       </p>
+
+      {/* Modern Perspective Styles for the 3D staggered effect */}
+      <style jsx global>{`
+        .perspective-1000 {
+          perspective: 1000px;
+        }
+      `}</style>
     </section>
   );
 }

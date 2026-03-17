@@ -1,71 +1,92 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cn } from '@/lib/utils';
+import { ANIMATION_CONFIG, STATS_DATA } from '@/lib/constants';
 
-interface StatsProps {
-  className?: string;
-}
-
-const stats = [
-  { label: 'Success Rate', value: '98%' },
-  { label: 'Active Users', value: '120K+' },
-  { label: 'Avg Rating', value: '4.9' },
-  { label: 'Support', value: '24/7' },
-];
-
-export function Stats({ className }: StatsProps) {
+/**
+ * PRODUCTION-LEVEL STATS COMPONENT
+ * Responsive grid with ScrollTrigger reveal logic for optimal performance.
+ */
+export function Stats({ className }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
 
-  useEffect(() => {
-    const tl = gsap.timeline({
-      delay: 2.5, // Start after hero headline
-      defaults: { ease: 'power3.out' }
-    });
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
 
-    tl.fromTo(
-      itemsRef.current,
-      {
-        opacity: 0,
-        y: 40,
-        filter: 'blur(10px)',
-      },
-      {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 1.5,
-        stagger: 0.2,
-      }
-    );
+    const context = gsap.context(() => {
+      const items = itemsRef.current;
+      
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 85%",
+          end: "bottom center",
+          toggleActions: "play none none reverse",
+          once: true, // Only play once for better performance
+        },
+        defaults: { ease: "power3.out" }
+      });
+
+      tl.fromTo(
+        items,
+        {
+          opacity: 0,
+          y: 60,
+          scale: 0.9,
+          filter: 'blur(10px)',
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: 1.8,
+          stagger: 0.15,
+          force3D: true, // GPU Acceleration
+        }
+      );
+    }, containerRef);
+
+    return () => context.revert();
   }, []);
 
   return (
     <section 
       ref={containerRef}
       className={cn(
-        "relative py-24 md:py-32 bg-background border-t border-white/5",
+        "relative py-24 md:py-48 bg-background border-t border-white/5 px-6 lg:px-12",
         className
       )}
     >
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
-        {stats.map((stat, idx) => (
-          <div 
-            key={stat.label}
-            ref={(el) => { itemsRef.current[idx] = el; }}
-            className="flex flex-col gap-4"
-          >
-            <span className="text-5xl md:text-7xl font-heading font-black text-white/90">
-              {stat.value}
-            </span>
-            <span className="text-zinc-500 font-body text-xs md:text-sm tracking-widest uppercase">
-              {stat.label}
-            </span>
-          </div>
-        ))}
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 text-center items-center">
+          {STATS_DATA.map((stat, idx) => (
+            <div 
+              key={stat.id}
+              ref={(el) => { itemsRef.current[idx] = el; }}
+              className="flex flex-col gap-4 group cursor-default p-4 hover:bg-white/[0.02] rounded-2xl transition-all duration-500 will-change-transform"
+            >
+              <span className="text-6xl md:text-7xl lg:text-8xl font-heading font-black text-white/90 tracking-tighter group-hover:text-white transition-colors">
+                {stat.value}
+              </span>
+              <span className="text-zinc-600 font-body text-[10px] md:text-xs tracking-[0.4em] uppercase group-hover:text-zinc-400 transition-colors">
+                {stat.label}
+              </span>
+              
+              {/* Highlight Underline for aesthetics */}
+              <div className="mx-auto w-0 group-hover:w-16 h-[2px] bg-white transition-all duration-500 ease-out mt-4" />
+            </div>
+          ))}
+        </div>
       </div>
+
+      {/* Modern Background Accents for depth */}
+      <div className="absolute top-0 right-0 w-[500px] h-full bg-blue-500/5 blur-[120px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[300px] bg-white/[0.02] blur-[150px] pointer-events-none rounded-full" />
     </section>
   );
 }
