@@ -72,7 +72,9 @@
         const frameCount = 240;
         const currentFrame = index => `/images/car-sequence/${index}.jpg`; // UPDATE THIS PATH FOR WP MEDIA UPLOADS
         const images = [];
-        const frames = { frame: 0 };
+        
+        // Lerp ref tracker
+        const frames = { current: 0, target: 0 };
 
         let loadedImages = 0;
 
@@ -87,24 +89,34 @@
             images.push(img);
         }
 
-        // GSAP Scroll Logic
+        // GSAP Scroll Logic Setup
+        const loop = () => {
+            frames.current += (frames.target - frames.current) * 0.1;
+            render(frames.current);
+            requestAnimationFrame(loop);
+        };
+
+        // Start animation loop
+        requestAnimationFrame(loop);
+
         gsap.to(frames, {
-            frame: frameCount - 1,
-            snap: "frame",
-            ease: "none",
             scrollTrigger: {
                 trigger: "#canvas-section",
                 start: "top top",
                 end: "bottom bottom",
-                scrub: 1.2,
+                scrub: false, // Lerp handles scrub
                 pin: "#canvas-wrapper",
-            },
-            onUpdate: render 
+                onUpdate: (self) => {
+                    frames.target = self.progress * (frameCount - 1);
+                }
+            }
         });
 
-        // Render Frame
-        function render() {
-            const img = images[Math.round(frames.frame)];
+        // Render Frame Function
+        function render(frameIndex) {
+            const validIndex = Math.min(Math.max(0, Math.round(frameIndex)), frameCount - 1);
+            const img = images[validIndex];
+            
             if(!img || !img.complete || img.naturalWidth === 0) return;
 
             const dpr = window.devicePixelRatio || 1;
@@ -118,7 +130,7 @@
             const centerShift_x = (canvas.width - img.width * ratio) / 2;
             const centerShift_y = (canvas.height - img.height * ratio) / 2;
 
-            ctx.fillStyle = '#030303';
+            ctx.fillStyle = '#1a1a1a'; // Updated Dark Theme
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             ctx.drawImage(

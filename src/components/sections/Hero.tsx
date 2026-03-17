@@ -37,9 +37,10 @@ export function Hero({ className }: { className?: string }) {
           filter: 'blur(0px)',
           rotationX: 0,
           duration: 2.5,
-          stagger: ANIMATION_CONFIG.stagger,
+          stagger: 0.08, // Enhanced stagger tight timing
           transformOrigin: "50% 50% -100px", // More 3D feel
           force3D: true, // Hardware acceleration
+          ease: "expo.out" // More aggressive ease for premium feel
         }
       )
       .fromTo(
@@ -64,7 +65,7 @@ export function Hero({ className }: { className?: string }) {
       )}
     >
       {/* Dynamic Background Visuals */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gold-muted/10 via-background to-background pointer-events-none opacity-40 lg:opacity-70" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gold-muted/5 via-[#1a1a1a] to-[#1a1a1a] pointer-events-none opacity-40 lg:opacity-70" />
 
       {/* Hero Headline */}
       <h1 

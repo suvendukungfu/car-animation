@@ -59,9 +59,24 @@ export function ScrollScene() {
     // Handle high DPI displays
     const dpr = window.devicePixelRatio || 1;
     
+    // Lerping configuration
+    const frames = {
+      current: 0,
+      target: 0,
+    };
+    
+    let animationFrameId: number;
+
     const render = (frameIndex: number) => {
-      const img = imagesRef.current[frameIndex];
-      if (!img || !img.complete || img.naturalWidth === 0) return; // Prevent drawing errors if image hasn't loaded
+      // Ensure we stay within bounds
+      const validIndex = Math.min(
+        Math.max(0, Math.round(frameIndex)), 
+        SEQUENCE_CONFIG.frameCount - 1
+      );
+      
+      const img = imagesRef.current[validIndex];
+      // Prevent drawing errors if image hasn't loaded or is invalid
+      if (!img || !img.complete || img.naturalWidth === 0) return; 
 
       // Maintain aspect ratio cover logic
       const hRatio = canvas.width / img.width;
@@ -71,8 +86,8 @@ export function ScrollScene() {
       const centerShift_x = (canvas.width - img.width * ratio) / 2;
       const centerShift_y = (canvas.height - img.height * ratio) / 2;
 
-      // Clear before draw using simple dark bg
-      ctx.fillStyle = '#0a0a0a';
+      // Clear before draw using specified dark bg (#1a1a1a)
+      ctx.fillStyle = '#1a1a1a';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.drawImage(
@@ -94,12 +109,26 @@ export function ScrollScene() {
       canvas.style.width = `${parent.clientWidth}px`;
       canvas.style.height = `${parent.clientHeight}px`;
 
-      render(0); // Render first frame on resize
+      // Force render currently active frame to prevent blank canvas
+      render(frames.current); 
+    };
+
+    // The continuously running rAF loop for ultra-smooth lerping
+    const loop = () => {
+      // Linear interpolation math: current = current + (target - current) * factor
+      frames.current += (frames.target - frames.current) * 0.1;
+      
+      // Paint the interpolated frame to the canvas
+      render(frames.current);
+      animationFrameId = requestAnimationFrame(loop);
     };
 
     // Initial setups
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
+    
+    // Start the render loop
+    loop();
 
     // GSAP ScrollTrigger Sequence
     const mm = gsap.matchMedia();
@@ -109,26 +138,21 @@ export function ScrollScene() {
       isMobile: "(max-width: 1023px)",
     }, () => {
       
-      const frameConfig = { frame: 0 };
-      
+      // Instead of an animated object, we update the target frame directly based on scroll progress
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: triggerRef.current,
           start: "top top",
           end: "bottom bottom", // Tie to the full height of the wrapper
-          scrub: ANIMATION_CONFIG.scrub,
+          scrub: false, // We disable native GSAP scrub, because our rAF loop handles lerped scrubbing
           pin: containerRef.current, 
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            // Map the scroll progress (0-1) to the total frame count
+            frames.target = self.progress * (SEQUENCE_CONFIG.frameCount - 1);
+          }
         }
-      });
-
-      // Simple tween animating an object property
-      tl.to(frameConfig, {
-        frame: SEQUENCE_CONFIG.frameCount - 1,
-        snap: "frame", // Snap to whole frames
-        ease: "none",
-        onUpdate: () => render(Math.round(frameConfig.frame))
       });
 
       return () => {
@@ -138,6 +162,7 @@ export function ScrollScene() {
 
     return () => {
       mm.revert();
+      cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resizeCanvas);
     };
   }, [loadedCount]);

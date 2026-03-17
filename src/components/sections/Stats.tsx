@@ -40,13 +40,11 @@ export function Stats({ className }: { className?: string }) {
           filter: 'blur(10px)',
         },
         {
-          opacity: 1,
-          y: 0,
-          scale: 1,
           filter: 'blur(0px)',
           duration: 1.8,
-          stagger: 0.15,
+          stagger: 0.15, // Sequential grid reveal delay
           force3D: true, // GPU Acceleration
+          ease: "expo.out"
         }
       );
     }, containerRef);
@@ -58,7 +56,7 @@ export function Stats({ className }: { className?: string }) {
     <section 
       ref={containerRef}
       className={cn(
-        "relative py-24 md:py-48 bg-background border-t border-white/5 px-6 lg:px-12",
+        "relative py-24 md:py-48 bg-[#1a1a1a] border-t border-white/5 px-6 lg:px-12",
         className
       )}
     >

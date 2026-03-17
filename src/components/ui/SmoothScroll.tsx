@@ -16,11 +16,14 @@ export function SmoothScroll() {
     gsap.registerPlugin(ScrollTrigger);
 
     // Sync Lenis with GSAP Ticker for maximum performance and 60fps
-    function update(time: number) {
+    const update = (time: number, deltaTime: number, frame: number) => {
+      // time is in seconds from GSAP, Lenis expects milliseconds
       lenisRef.current?.lenis?.raf(time * 1000);
-    }
+    };
 
+    // Ensure GSAP ticker runs Lenis update before ScrollTrigger calculations
     gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0); // Prevent GSAP from messing with the frame timing for ScrollTrigger
 
     return () => {
       gsap.ticker.remove(update);
