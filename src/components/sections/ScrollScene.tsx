@@ -75,100 +75,55 @@ export function ScrollScene() {
 
     // ─── RENDER FUNCTION (THE CORE) ───
     const render = (frameFloat: number) => {
-      // Clamp to valid range
       const maxFrame = SEQUENCE_CONFIG.frameCount - 1;
       const clampedFrame = Math.max(0, Math.min(frameFloat, maxFrame));
       const frameIndex = Math.round(clampedFrame);
       
-      // Skip re-render if same frame (performance optimization)
+      // Skip re-render if same frame
       if (frameIndex === lastRenderedIndex) return;
       lastRenderedIndex = frameIndex;
 
       const img = imagesRef.current[frameIndex];
       if (!img || !img.complete || img.naturalWidth === 0) return; 
 
-      // ★ CLEAR the canvas first — prevents ghosting
+      // ★ CLEAR canvas — prevents ghosting
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Fill background with deep black
       ctx.fillStyle = '#0a0a0a';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // ★ CONTAIN-FIT scaling (images are 464×688 portrait)
-      // Uses Math.min to show the FULL car, then scales up 1.15x to fill more screen
+      // ★ COVER-FIT — car fills 100% of viewport, no black bars
+      // Image is 464×688 portrait. On a 1920×1080 landscape viewport:
+      //   hRatio = 1920/464 = 4.14, vRatio = 1080/688 = 1.57
+      //   Math.max picks 4.14 → image scales to fill full width
+      //   Cropped parts are only the dark ceiling/floor — car stays centered
       const hRatio = canvas.width / img.naturalWidth;
       const vRatio = canvas.height / img.naturalHeight;
-      const baseRatio = Math.min(hRatio, vRatio); // CONTAIN — full image visible
-      const ratio = baseRatio * 1.15; // Scale up slightly to fill more viewport
+      const ratio = Math.max(hRatio, vRatio); // COVER — fills viewport completely
       
       const drawWidth = img.naturalWidth * ratio;
       const drawHeight = img.naturalHeight * ratio;
       const drawX = (canvas.width - drawWidth) / 2;
-      const drawY = (canvas.height - drawHeight) / 2;
+      // Shift slightly down so we see more of the car body, less ceiling
+      const drawY = (canvas.height - drawHeight) / 2 + (drawHeight * 0.02);
 
-      // ★ FLOOR SHADOW (drawn AFTER clear, BEFORE car)
-      ctx.save();
-      const shadowY = drawY + drawHeight * 0.92;
-      const shadowGradient = ctx.createRadialGradient(
-        canvas.width / 2, shadowY, 10,
-        canvas.width / 2, shadowY, drawWidth * 0.5
-      );
-      shadowGradient.addColorStop(0, 'rgba(0,0,0,0.5)');
-      shadowGradient.addColorStop(0.5, 'rgba(0,0,0,0.15)');
-      shadowGradient.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = shadowGradient;
-      ctx.fillRect(drawX - 50, shadowY - 40, drawWidth + 100, 120);
-      ctx.restore();
-
-      // ★ DRAW THE CAR — high quality, subtle color grading
+      // ★ DRAW THE CAR — clean and crisp, minimal processing
       ctx.save();
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       
-      // Motion blur only at genuinely high velocity
-      const absVelocity = Math.abs(velocity);
-      const motionBlur = absVelocity > 1.2 ? Math.min(absVelocity * 0.6, 2.5) : 0;
-      
-      if (motionBlur > 0.5) {
-        ctx.filter = `contrast(1.08) brightness(1.02) saturate(1.1) blur(${motionBlur}px)`;
-      } else {
-        ctx.filter = 'contrast(1.08) brightness(1.02) saturate(1.15)';
-      }
-
+      // Only apply very subtle color boost — keep image natural
+      ctx.filter = 'contrast(1.05) saturate(1.1)';
       ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
       ctx.restore();
 
-      // ★ SHARPENING OVERLAY — subtle detail enhancement when not blurred
-      if (motionBlur < 0.5) {
-        ctx.save();
-        ctx.globalAlpha = 0.1;
-        ctx.filter = 'contrast(1.2) saturate(1.05)';
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
-        ctx.restore();
-      }
-
-      // ★ TOP/BOTTOM VIGNETTE for cinematic depth
-      const topGradient = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.3);
-      topGradient.addColorStop(0, 'rgba(5,5,5,0.7)');
-      topGradient.addColorStop(1, 'rgba(5,5,5,0)');
-      ctx.fillStyle = topGradient;
-      ctx.fillRect(0, 0, canvas.width, canvas.height * 0.3);
-
-      const bottomGradient = ctx.createLinearGradient(0, canvas.height * 0.7, 0, canvas.height);
-      bottomGradient.addColorStop(0, 'rgba(5,5,5,0)');
-      bottomGradient.addColorStop(1, 'rgba(5,5,5,0.8)');
-      ctx.fillStyle = bottomGradient;
-      ctx.fillRect(0, canvas.height * 0.7, canvas.width, canvas.height * 0.3);
-
-      // Radial vignette
-      const radVig = ctx.createRadialGradient(
-        canvas.width / 2, canvas.height / 2, canvas.width * 0.25,
-        canvas.width / 2, canvas.height / 2, canvas.width * 0.7
+      // ★ SUBTLE EDGE VIGNETTE — just enough to blend into dark UI
+      const vig = ctx.createRadialGradient(
+        canvas.width / 2, canvas.height / 2, canvas.width * 0.35,
+        canvas.width / 2, canvas.height / 2, canvas.width * 0.75
       );
-      radVig.addColorStop(0, 'rgba(5,5,5,0)');
-      radVig.addColorStop(1, 'rgba(5,5,5,0.5)');
-      ctx.fillStyle = radVig;
+      vig.addColorStop(0, 'rgba(10,10,10,0)');
+      vig.addColorStop(1, 'rgba(10,10,10,0.35)');
+      ctx.fillStyle = vig;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     };
 
@@ -232,13 +187,11 @@ export function ScrollScene() {
             const maxFrame = SEQUENCE_CONFIG.frameCount - 1;
             targetFrame = self.progress * maxFrame;
             
-            // Gentle camera drift
-            const yDrift = Math.sin(self.progress * Math.PI) * 25;
-            const scrollScale = 1.05 - (self.progress * 0.05);
+            // Very gentle vertical drift only — no scale change
+            const yDrift = Math.sin(self.progress * Math.PI) * 15;
             
             gsap.set(canvasRef.current, { 
               y: yDrift,
-              scale: scrollScale,
             });
 
             // HUD visibility
@@ -337,7 +290,7 @@ export function ScrollScene() {
         {/* ─── CANVAS ─── */}
         <canvas 
           ref={canvasRef}
-          className="will-change-transform transform-gpu block touch-none"
+          className="absolute inset-0 w-full h-full will-change-transform transform-gpu block touch-none"
         />
 
         {/* ─── CINEMA LETTERBOXING ─── */}
