@@ -65,12 +65,12 @@ export function Navbar() {
                 <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-700" />
              </div>
           </Magnetic>
-          <div className="ml-6 flex flex-col items-start overflow-hidden">
-             <span className="text-white font-heading font-black text-xs lg:text-sm tracking-[0.5em] uppercase group-hover:text-gold transition-all duration-700">
-                ITZ FIZZ
+          <div className="ml-5 flex flex-col items-start pt-0.5">
+             <span className="text-white font-heading font-black text-xs lg:text-base tracking-[0.3em] uppercase group-hover:text-gold group-hover:text-glow-gold transition-all duration-700 leading-none char-shimmer">
+                ITZ <span className="text-gold">FIZZ</span>
              </span>
-             <span className="text-zinc-600 text-[8px] tracking-[0.8em] uppercase -mt-1 font-body group-hover:text-gold/40 transition-colors">
-                HURACÁN SERIES
+             <span className="text-zinc-500 text-[6px] lg:text-[7px] tracking-[0.8em] uppercase mt-2 font-body font-bold opacity-60 group-hover:opacity-100 transition-all">
+                HURACÁN // SERIES.v240
              </span>
           </div>
         </div>
@@ -138,7 +138,7 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
       <span className="absolute top-0 left-0 w-full h-full flex items-center translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-luxury text-white text-glow-gold">
         {children}
       </span>
-      <div className="absolute bottom-0 left-1/2 -track-x-1/2 w-0 h-px bg-gold/50 group-hover:w-full transition-all duration-700 ease-luxury" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-gold/50 group-hover:w-full transition-all duration-700 ease-luxury" />
     </a>
   );
 }
