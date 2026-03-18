@@ -1,75 +1,174 @@
-# 🏎️ ITZ FIZZ // THE HURACÁN EXPERIENCE
+<p align="center">
+  <img src="public/images/car-sequence/1.jpg" alt="ITZ FIZZ — LaFerrari" width="280" />
+</p>
 
-A high-fidelity, scroll-bound cinematic showcase of the **Lamborghini Huracán**, engineered to elite motion standards. This project serves as an industry-leading example of **scrollytelling architecture**, utilizing a high-performance **GSAP Canvas Engine** and **Lenis 60FPS physics**.
+<h1 align="center">🏎️ ITZ FIZZ — THE HURACÁN EXPERIENCE</h1>
 
----
+<p align="center">
+  <strong>A cinematic, scroll-driven car showcase built with Next.js, GSAP & Canvas</strong>
+</p>
 
-## 💎 Elite Engineering Details
-
-### 🎞️ Cinematic Canvas Animation Engine
-- **Interpreted Frame Stepping**: Optimized for sparse 31-frame sequences with sub-pixel interpolation to handle high-scroll velocity.
-- **Dynamic Post-Processing**: Real-time sharpening pass, velocity-based motion blur, and color grading filters (contrast, brightness, saturation) applied directly to each canvas frame.
-- **Aspect-Ratio Correction**: Intelligent `contain-fit` scaling logic ensuring the 464x688 portrait image sequence is perfectly framed and centered on all landscape viewports without cropping.
-- **Grounding Physics**: Real-time radial floor shadows and camera drift (y-drift + scale drift) synchronized to scroll progress.
-
-### 🏛️ Luxury UI/UX Design System
-- **Floating Pill Navbar**: Glassmorphism-based navigation with staggered reveal animations and technical magnetic hover zones.
-- **Hero Reveal Pipeline**: Multi-stagger character entrance with scramble effects and 3D rotation (`rotationX`) parallax.
-- **Telemetry HUD**: High-fidelity data overlays featuring live frequency visualizers, GPS coordinates, and technical phase readouts.
-- **Custom Design Tokens**: A curated palette of **Obsidian (#050505)** and **Luxury Gold (#D4AF37)** with custom luxury easing curves.
+<p align="center">
+  <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-15-black?logo=next.js" alt="Next.js" /></a>
+  <a href="https://gsap.com"><img src="https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock" alt="GSAP" /></a>
+  <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss" alt="Tailwind" /></a>
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript" alt="TypeScript" /></a>
+</p>
 
 ---
 
-## 🛠️ Technology Stack (Senior Suite)
+## ✨ Overview
 
-- **Framework**: [Next.js](https://nextjs.org/) (App Router + TypeScript)
-- **Animation Orchestration**: [GSAP](https://gsap.com/) (ScrollTrigger + Ticker)
-- **Smooth Navigation**: [Lenis](https://lenis.darkroom.engineering/) (Physics-based Scroll)
-- **Styling Archetype**: [Tailwind CSS](https://tailwindcss.com/)
-- **Infrastructure**: [Netlify](https://www.netlify.com/) (Edge Optimized)
+**ITZ FIZZ** is a premium, Awwwards-inspired web experience that showcases a supercar through scroll-bound canvas animation. Every scroll event drives a 31-frame image sequence rendered at 60FPS on an HTML5 Canvas, creating a smooth, cinematic rotation of the vehicle.
+
+Built as a portfolio showpiece demonstrating expertise in **scroll-driven storytelling**, **high-performance canvas rendering**, and **luxury UI/UX design**.
 
 ---
 
-## 🏗️ Architecture & Structure
+## 🎬 Features
 
-```text
-/itfzzzz
-├── src
-│   ├── app           # Next.js App Router (Layouts & Global Styles)
-│   ├── components    # Modular UI & Sections
-│   │   ├── sections  # Hero, Stats, ScrollScene (Canvas Engine)
-│   │   └── ui        # Magnetic, Counter, SmoothScroll
-│   ├── lib           # Constants, Utils, Theme Matrix
-│   └── data          # Technical Specification Data
-├── public/images     # High-Resolution Frame Sequences
-└── netlify.toml      # Infrastructure Configuration
+| Feature | Description |
+|---------|-------------|
+| **60FPS Canvas Engine** | Physics-based spring interpolation renders 31 frames with sub-pixel smoothness |
+| **Full-Screen Cover Fit** | Car fills 100% of the viewport — no black bars, no cropping artifacts |
+| **Scroll-Bound Animation** | GSAP ScrollTrigger + Lenis smooth scroll for buttery frame transitions |
+| **Cinematic HUD** | Technical telemetry overlay with live phase readouts and frequency visualizers |
+| **Luxury Floating Navbar** | Glassmorphism pill with magnetic hover effects and staggered reveal |
+| **3D Hero Reveal** | Character-staggered headline with scramble effects and rotationX parallax |
+| **Stats Grid** | Scroll-triggered counters with 3D perspective reveals and gold glow effects |
+| **Cinema Letterboxing** | Animated widescreen bars during the scroll experience |
+| **Film Grain + Vignette** | Fixed cinematic overlays for depth and atmosphere |
+| **Custom Loading Screen** | Branded frame-loading progress with technical boot sequence UI |
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework** — [Next.js 15](https://nextjs.org/) (App Router + TypeScript)
+- **Animation** — [GSAP](https://gsap.com/) (ScrollTrigger, Timeline, Ticker)
+- **Smooth Scroll** — [Lenis](https://lenis.darkroom.engineering/) (synced with GSAP ticker)
+- **Styling** — [Tailwind CSS](https://tailwindcss.com/) (custom design tokens)
+- **Canvas** — Native HTML5 Canvas 2D with DPR-aware rendering
+- **Deployment** — [Netlify](https://www.netlify.com/) with `@netlify/plugin-nextjs`
+
+---
+
+## 📁 Project Structure
+
+```
+itfzzzz/
+├── public/
+│   └── images/car-sequence/     # 31 high-res car frames (464×688 JPG)
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx           # Root layout with fonts & metadata
+│   │   ├── page.tsx             # Main page orchestrator
+│   │   └── globals.css          # Design system: grain, vignette, glass
+│   ├── components/
+│   │   ├── Navbar.tsx           # Floating luxury navigation
+│   │   └── sections/
+│   │       ├── Hero.tsx         # 3D stagger headline + stats HUD
+│   │       ├── ScrollScene.tsx  # ★ Core canvas animation engine
+│   │       └── Stats.tsx        # Scroll-triggered metric counters
+│   ├── components/ui/
+│   │   ├── Magnetic.tsx         # Magnetic hover interaction
+│   │   ├── SmoothScroll.tsx     # Lenis ↔ GSAP sync bridge
+│   │   ├── ValueCounter.tsx     # Animated number counter
+│   │   └── CustomCursor.tsx     # Custom cursor (optional)
+│   └── lib/
+│       ├── constants.ts         # Frame config, stats data, colors
+│       └── utils.ts             # Utility functions (cn, etc.)
+├── netlify.toml                 # Deployment configuration
+├── tailwind.config.ts           # Custom tokens: obsidian, gold, luxury easing
+└── package.json
 ```
 
 ---
 
-## 🚀 Deployment Strategy
+## 🚀 Getting Started
 
-This project is configured for **Senior-Level Deployment** via Netlify's modern CI/CD pipeline:
+### Prerequisites
+- Node.js 18+
+- npm or yarn
 
-### 1. Version Control Commit
-All changes are recorded with atomic, descriptive commits to ensure clear repository history.
+### Installation
 ```bash
-git add .
-git commit -m "feat: complete luxury UI/UX overhaul and cinematic canvas engine optimization"
+git clone https://github.com/suvendukungfu/car-animation.git
+cd car-animation
+npm install
 ```
 
-### 2. Netlify Integration
-- **Platform**: Netlify
-- **Build Command**: `npm run build`
-- **Publish Directory**: `.next`
-- **Plugin**: `@netlify/plugin-nextjs`
-
-### 3. Automated Push
-Ensure you have your remote credentials configured:
+### Development
 ```bash
-git push origin main
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Production Build
+```bash
+npm run build
+npm start
 ```
 
 ---
 
-*Crafted by Antigravity Design Lab // All Rights Reserved © 2026.*
+## 🌐 Deployment
+
+This project is pre-configured for **Netlify** deployment.
+
+### Option 1: Netlify Dashboard
+1. Push code to GitHub
+2. Go to [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import from Git**
+3. Select this repository — build settings are auto-detected from `netlify.toml`
+4. Click **Deploy**
+
+### Option 2: Netlify CLI
+```bash
+npx -y netlify-cli deploy --prod --build
+```
+
+---
+
+## 🎨 Design System
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `obsidian` | `#050505` | Deep black backgrounds |
+| `gold` | `#D4AF37` | Primary accent, highlights |
+| `gold-muted` | `#B8972E` | Subtle gold for secondary elements |
+| `carbon-gray` | `#1a1a1a` | Card backgrounds, borders |
+| `luxury` easing | `cubic-bezier(0.65, 0, 0.35, 1)` | Premium motion curves |
+
+---
+
+## ⚡ Canvas Engine — How It Works
+
+The heart of the project is the **ScrollScene** canvas engine:
+
+```
+Scroll Input → Lenis (smooth) → GSAP ScrollTrigger → Target Frame
+                                                          ↓
+                                              Spring Physics Loop
+                                              (stiffness: 0.12, damping: 0.88)
+                                                          ↓
+                                              Canvas 2D Render
+                                              (cover-fit, DPR-aware, color grading)
+```
+
+1. **Lenis** captures scroll events and smooths them via momentum physics
+2. **GSAP ScrollTrigger** maps scroll progress (0→1) to target frame (0→30)
+3. A **spring physics loop** (`requestAnimationFrame`) interpolates between the current and target frame with natural deceleration
+4. The **Canvas 2D renderer** draws each frame with cover-fit scaling, ensuring the car fills the entire viewport
+
+---
+
+## 👤 Author
+
+**Suvendu Sahoo** ([@suvendukungfu](https://github.com/suvendukungfu))
+
+---
+
+<p align="center">
+  <sub>Crafted with precision. Designed for impact.</sub><br/>
+  <sub>© 2026 ITZ FIZZ — All Rights Reserved</sub>
+</p>
