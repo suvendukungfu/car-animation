@@ -90,58 +90,59 @@ export function ScrollScene() {
       // ★ CLEAR the canvas first — prevents ghosting
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Fill background
+      // Fill background with deep black
       ctx.fillStyle = '#0a0a0a';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // ★ COVER-FIT scaling (images are 464x688 portrait)
-      // This scales the image to COVER the canvas, then centers it
+      // ★ CONTAIN-FIT scaling (images are 464×688 portrait)
+      // Uses Math.min to show the FULL car, then scales up 1.15x to fill more screen
       const hRatio = canvas.width / img.naturalWidth;
       const vRatio = canvas.height / img.naturalHeight;
-      const ratio = Math.max(hRatio, vRatio); // COVER instead of CONTAIN
+      const baseRatio = Math.min(hRatio, vRatio); // CONTAIN — full image visible
+      const ratio = baseRatio * 1.15; // Scale up slightly to fill more viewport
       
       const drawWidth = img.naturalWidth * ratio;
       const drawHeight = img.naturalHeight * ratio;
       const drawX = (canvas.width - drawWidth) / 2;
       const drawY = (canvas.height - drawHeight) / 2;
 
-      // ★ GROUNDING SHADOW (drawn AFTER clear, BEFORE car)
+      // ★ FLOOR SHADOW (drawn AFTER clear, BEFORE car)
       ctx.save();
-      const shadowY = canvas.height * 0.85;
+      const shadowY = drawY + drawHeight * 0.92;
       const shadowGradient = ctx.createRadialGradient(
-        canvas.width / 2, shadowY, 20,
-        canvas.width / 2, shadowY, canvas.width * 0.35
+        canvas.width / 2, shadowY, 10,
+        canvas.width / 2, shadowY, drawWidth * 0.5
       );
-      shadowGradient.addColorStop(0, 'rgba(0,0,0,0.6)');
-      shadowGradient.addColorStop(0.6, 'rgba(0,0,0,0.2)');
+      shadowGradient.addColorStop(0, 'rgba(0,0,0,0.5)');
+      shadowGradient.addColorStop(0.5, 'rgba(0,0,0,0.15)');
       shadowGradient.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = shadowGradient;
-      ctx.fillRect(0, shadowY - canvas.height * 0.2, canvas.width, canvas.height * 0.4);
+      ctx.fillRect(drawX - 50, shadowY - 40, drawWidth + 100, 120);
       ctx.restore();
 
-      // ★ DRAW THE CAR with color grading
+      // ★ DRAW THE CAR — high quality, subtle color grading
       ctx.save();
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       
-      // Subtle motion blur only at high velocity, threshold raised
+      // Motion blur only at genuinely high velocity
       const absVelocity = Math.abs(velocity);
-      const motionBlur = absVelocity > 0.8 ? Math.min(absVelocity * 0.8, 3) : 0;
+      const motionBlur = absVelocity > 1.2 ? Math.min(absVelocity * 0.6, 2.5) : 0;
       
       if (motionBlur > 0.5) {
-        ctx.filter = `contrast(1.12) brightness(1.03) saturate(1.15) blur(${motionBlur}px)`;
+        ctx.filter = `contrast(1.08) brightness(1.02) saturate(1.1) blur(${motionBlur}px)`;
       } else {
-        ctx.filter = 'contrast(1.12) brightness(1.03) saturate(1.2)';
+        ctx.filter = 'contrast(1.08) brightness(1.02) saturate(1.15)';
       }
 
       ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
       ctx.restore();
 
-      // ★ SHARPENING PASS — composite a second draw at lower opacity for detail
-      if (motionBlur < 1) {
+      // ★ SHARPENING OVERLAY — subtle detail enhancement when not blurred
+      if (motionBlur < 0.5) {
         ctx.save();
-        ctx.globalAlpha = 0.15;
-        ctx.filter = 'contrast(1.25) saturate(1.1)';
+        ctx.globalAlpha = 0.1;
+        ctx.filter = 'contrast(1.2) saturate(1.05)';
         ctx.globalCompositeOperation = 'lighter';
         ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
         ctx.restore();
