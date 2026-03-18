@@ -1,54 +1,82 @@
-# LUXURY SCROLL ENGINE | Premium Animation Lab
+# 🏎️ Lamborghini Huracán: Ultimate Scrollytelling Experience
 
-A high-end, 60FPS canvas-based scroll-driven hero section animation built for visual excellence, mimicking cinematic video playback using an image sequence.
+A premium, high-performance scrollytelling showcase built with **Next.js**, **GSAP**, and **Canvas Image Sequences**. This project follows the "Luxury UI/UX Storytelling" pipeline, delivering a cinematic 60FPS experience optimized for all devices.
 
-## 📘 Lab Manual Workflow Integration
+---
 
-This project is configured to accept assets generated from the standard No-Code / Low-Code lab pipeline:
-1. **Google Whisk** -> Generate base visual concepts.
-2. **Grok** -> Generate video sequence of the car animation.
-3. **EZGif** -> Convert video to 30 FPS image frames (`1.jpg` -> `240.jpg`).
-4. **Antigravity (This Codebase)** -> High-performance rendering engine.
-5. **Netlify / Vercel** -> Final Deployment.
+## 🌟 Key Features
 
-## 🚀 Tech Stack
+### 🎬 Cinematic Hero Section
+- **Dynamic Headline**: "W E L C O M E   I T Z   F I Z Z" with ultra-wide letter spacing.
+- **GSAP Orchestration**: Staggered character reveal with 3D rotation (`rotationX`), vertical drift, and a "blur-to-focus" transition.
+- **Above the Fold**: Perfectly optimized for immediate visual impact on initial load.
 
-- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
-- **Animation Engine**: HTML5 `<canvas>` + `devicePixelRatio` scaling
-- **Scroll Logic**: [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) with scrub
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) (Custom Luxury Gold Theme)
+### 📊 Performance Metrics (Stats Section)
+- **Fluid Reveals**: Staggered sequential animation of key metrics.
+- **Premium Aesthetics**: Gold-on-black color palette with subtle background glow pulses.
 
-## 🎨 Asset Loading Instructions
+### 🎞️ Advanced Canvas Engine
+- **Scroll-Synchronized**: Frame progression is strictly tied to scroll progress.
+- **Lerp Interaction**: Implements **Linear Interpolation (Lerp)** for a smooth "coasting" effect when scrolling stops—mimicking natural physics.
+- **Hardware Accelerated**: Uses `requestAnimationFrame` and `devicePixelRatio` scaling for 60FPS rendering without jitter.
 
-**CRITICAL**: You must place your generated image sequence frames in the following directory before running the site:
-`public/images/car-sequence/`
+### 💎 Design & UI
+- **Luxury Theme**: Minimalist dark UI (#1a1a1a) with refined gold accents (#D4AF37).
+- **Motion Polish**: Integrated **Lenis Smooth Scroll** for consistent physics across browsers.
+- **HUD Overlays**: Futuristic interface elements that fade in/out based on the scroll phase.
 
-Ensure the naming format is exactly `1.jpg`, `2.jpg`, `3.jpg`, up to `240.jpg`. 
-(To adjust the total frame count, edit `SEQUENCE_CONFIG` in `src/lib/constants.ts`).
+---
 
-## 🛠️ Getting Started
+## 🛠️ Tech Stack
 
-1. Clone the repository and navigate into the folder.
-2. Place your image sequence frames into the appropriate `public/` directory.
-3. Install dependencies:
+- **Framework**: [Next.js](https://nextjs.org/) (App Router + TypeScript)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Animation**: [GSAP](https://gsap.com/) (ScrollTrigger & Timeline)
+- **Smooth Scroll**: [Lenis](https://lenis.darkroom.engineering/)
+- **Image Pipeline**: Whisk → Grok → EZGif → Canvas
+
+---
+
+## 📁 Project Structure
+
+```text
+/src
+  /app           # Next.js App Router (Layouts & Pages)
+  /components    # Modular UI & Section Components
+    /sections    # Hero, Stats, ScrollScene
+    /ui          # SmoothScroll, Buttons
+  /lib           # Constants, Utils, Theme Config
+  /hooks         # Custom Animation Hooks
+/public
+  /images        # Car image sequence (1.jpg to 240.jpg)
+```
+
+---
+
+## 🚀 Optimization Checklist
+
+- [x] **60 FPS Rendering**: No React re-renders during high-frequency scroll events.
+- [x] **Responsive Layout**: Fluid typography and canvas scaling.
+- [x] **Premium Easing**: Custom `expo.out` and `power4` curves for a "snappy" luxury feel.
+- [x] **SEO Optimized**: Semantic HTML and performance-first architecture.
+
+---
+
+## 🏗️ Getting Started
+
+1. **Install Dependencies**:
    ```bash
-    # Fix potential local permission issues first if hitting EPERM:
-    # rm -rf node_modules package-lock.json
    npm install
    ```
-4. Start the development server:
+
+2. **Add Assets**:
+   Place your 240 image frames in `public/images/car-sequence/` named `1.jpg` to `240.jpg`.
+
+3. **Run Development Server**:
    ```bash
    npm run dev
    ```
 
-## 🌐 WordPress / Elementor Integration
+---
 
-A vanilla HTML/JS version of the core Canvas scroll logic has been generated for non-React websites.
-Check the `/wordpress-version/index.html` file. You can paste the designated blocks directly into an Elementor "Custom HTML" widget or a Gutenberg block to achieve the exact same 60FPS high-fidelity scroll effect on WordPress.
-
-## ✨ Key Features
-
-- **Preloader Engine**: Automatically pre-caches image frames before animation starts to prevent flickering.
-- **Scroll-Driven Canvas**: High-performance "video-like" scrub tied perfectly to scroll progress.
-- **Aesthetic Overhaul**: Implemented a dark theme with metallic gold gradients and abstract glassmorphism for an Awwwards-level luxury feel.
-- **Responsive Sizing**: The canvas recalculates dimensions strictly bound to `devicePixelRatio` to stay crisp on retina displays (Mobile + Desktop).
+*This project was crafted for the No-Code / Low-Code Scrollytelling Assignment.*

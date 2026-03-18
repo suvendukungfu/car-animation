@@ -9,25 +9,52 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#030303",
-        foreground: "#f4f4f5",
+        background: "#0a0a0a",
+        foreground: "#ffffff",
+        'pagani-black': "#0a0a0a",
+        'obsidian': "#050505",
+        'pagani-gold': "#D4AF37",
+        'bright-gold': "#FFD700",
+        'carbon-gray': "#161616",
         gold: {
-          DEFAULT: "#d4af37",
+          DEFAULT: "#D4AF37",
           muted: "#aa8623",
           light: "#f9f1d8",
+          shimmer: "#fff7e0",
         },
-        accent: {
-          DEFAULT: "#ffffff",
-          muted: "#a1a1aa",
-        },
+        zinc: {
+          950: "#09090b",
+        }
       },
       fontFamily: {
-        heading: ["var(--font-heading)", "Inter", "sans-serif"],
-        body: ["var(--font-body)", "Inter", "sans-serif"],
+        heading: ["var(--font-heading)", "Orbitron", "sans-serif"],
+        body: ["var(--font-body)", "Rajdhani", "sans-serif"],
+      },
+      transitionTimingFunction: {
+        'expo': 'cubic-bezier(0.87, 0, 0.13, 1)',
+        'luxury': 'cubic-bezier(0.65, 0, 0.35, 1)',
       },
       letterSpacing: {
-        "ultra-wide": "1em",
+        'tightest': '-0.05em',
+        'widest': '0.3em',
+        'super-wide': '1em',
+        'ultra-wide': '1.5em',
       },
+      animation: {
+        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'scanline': 'scanline 8s linear infinite',
+        'float': 'float 6s ease-in-out infinite',
+      },
+      keyframes: {
+        scanline: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(100vh)' }
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-20px)' }
+        }
+      }
     },
   },
   plugins: [],

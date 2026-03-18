@@ -4,11 +4,13 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cn } from '@/lib/utils';
-import { ANIMATION_CONFIG, STATS_DATA } from '@/lib/constants';
+import { STATS_DATA } from '@/lib/constants';
+import { ValueCounter } from '@/components/ui/ValueCounter';
+import { Magnetic } from '@/components/ui/Magnetic';
 
 /**
  * PRODUCTION-LEVEL STATS COMPONENT
- * Responsive grid with ScrollTrigger reveal logic for optimal performance.
+ * Technical layout with staggered 3D reveals and refined high-end typography.
  */
 export function Stats({ className }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,50 +25,46 @@ export function Stats({ className }: { className?: string }) {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 85%",
-          end: "bottom center",
+          start: "top 80%",
+          end: "bottom 20%",
           toggleActions: "play none none reverse",
-          once: true, // Only play once for better performance
         },
-        defaults: { ease: "power3.out" }
       });
 
       tl.fromTo(
         items,
         {
           opacity: 0,
-          y: 60,
-          scale: 0.9,
+          y: 40,
+          rotateX: -30,
           filter: 'blur(10px)',
+          scale: 0.95,
         },
         {
           opacity: 1,
           y: 0,
-          scale: 1,
+          rotateX: 0,
           filter: 'blur(0px)',
-          duration: 1.8,
-          stagger: 0.15, // Sequential grid reveal delay
-          force3D: true, // GPU Acceleration
-          ease: "back.out(1.4)" // Snappier premium easing
+          scale: 1,
+          duration: 1.5,
+          stagger: 0.1, 
+          ease: "expo.out",
+          force3D: true, 
         }
       );
 
-      // Background flare parallax
-      if (containerRef.current) {
-        const flares = containerRef.current.querySelectorAll('.bg-flare');
-        if (flares.length) {
-          gsap.to(flares, {
-            y: -150,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            }
-          });
+      // Deep flare parallax
+      gsap.to('.stats-flare', {
+        y: -100,
+        opacity: 0.1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
         }
-      }
+      });
     }, containerRef);
 
     return () => context.revert();
@@ -75,36 +73,59 @@ export function Stats({ className }: { className?: string }) {
   return (
     <section 
       ref={containerRef}
+      id="performance"
       className={cn(
-        "relative py-24 md:py-48 bg-[#1a1a1a] border-t border-white/5 px-6 lg:px-12",
+        "relative py-32 lg:py-60 bg-obsidian border-t border-white/[0.03] px-6 lg:px-12 overflow-hidden",
         className
       )}
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 text-center items-center">
+      {/* Background Depth */}
+      <div className="stats-flare absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl aspect-square bg-[radial-gradient(circle_at_center,_#D4AF37_0%,_transparent_70%)] opacity-[0.05] blur-[180px] pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black to-transparent pointer-events-none" />
+
+      <div className="max-w-screen-2xl mx-auto relative z-10">
+        <div className="flex flex-col mb-24 lg:mb-32">
+           <span className="text-gold font-heading text-[10px] tracking-[0.8em] uppercase mb-4 opacity-70">
+              Technical // Statistics
+           </span>
+           <h2 className="text-white font-heading font-black text-3xl lg:text-7xl tracking-tighter uppercase leading-[0.9]">
+              Engineering <span className="text-gold">Apex</span> <br /> High Fidelity.
+           </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1px bg-white/[0.03] border border-white/[0.05]">
           {STATS_DATA.map((stat, idx) => (
             <div 
               key={stat.id}
               ref={(el) => { itemsRef.current[idx] = el; }}
-              className="flex flex-col gap-4 group cursor-default p-4 hover:bg-white/[0.02] rounded-2xl transition-all duration-500 will-change-transform"
+              className="bg-obsidian flex flex-col items-start gap-8 p-12 lg:p-16 group transition-all duration-700 relative overflow-hidden"
             >
-              <span className="text-6xl md:text-7xl lg:text-8xl font-heading font-black text-transparent bg-clip-text bg-gradient-to-br from-gold-light to-gold-muted tracking-tighter group-hover:text-gold-light transition-colors">
-                {stat.value}
-              </span>
-              <span className="text-zinc-500 font-body text-[10px] md:text-xs tracking-[0.4em] uppercase group-hover:text-gold-muted transition-colors">
+              {/* Corner Accents */}
+              <div className="absolute top-0 right-0 w-8 h-8 pointer-events-none border-t border-r border-gold/10 group-hover:border-gold/30 transition-colors duration-700" />
+              
+              <span className="text-zinc-600 font-body text-[9px] tracking-[0.6em] uppercase font-bold group-hover:text-white transition-colors">
                 {stat.label}
               </span>
               
-              {/* Highlight Underline for aesthetics */}
-              <div className="mx-auto w-0 group-hover:w-16 h-[2px] bg-gold-muted transition-all duration-500 ease-out mt-4" />
+              <div className="flex flex-col gap-2">
+                 <span className="text-5xl lg:text-7xl font-heading font-black text-white group-hover:text-gold transition-all duration-700 leading-none">
+                   <ValueCounter value={stat.value} />
+                 </span>
+                 <div className="w-12 h-[2px] bg-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left" />
+              </div>
+
+              {/* Functional Hover Text */}
+              <p className="text-zinc-700 font-body text-[9px] tracking-widest uppercase opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-100">
+                 Native_Telemetry Verified // 100%
+              </p>
+
+              {/* Dynamic Glow Layer */}
+              <div className="absolute inset-0 bg-gold/5 opacity-0 group-hover:opacity-100 blur-3xl transition-opacity duration-1000" />
             </div>
           ))}
         </div>
       </div>
-
-      {/* Modern Background Accents for depth */}
-      <div className="bg-flare absolute top-0 right-0 w-[500px] h-full bg-[#aa8623]/[0.03] blur-[120px] pointer-events-none rounded-full will-change-transform" />
-      <div className="bg-flare absolute bottom-0 left-0 w-[600px] h-[300px] bg-[#d4af37]/[0.02] blur-[150px] pointer-events-none rounded-full will-change-transform" />
     </section>
   );
 }

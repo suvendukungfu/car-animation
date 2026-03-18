@@ -13,14 +13,14 @@ export const ANIMATION_CONFIG = {
 };
 
 export const STATS_DATA = [
-  { label: 'Performance Boost', value: '98%', id: 'stat-success' },
-  { label: 'Global Users', value: '120K+', id: 'stat-users' },
-  { label: 'Design Rating', value: '4.9', id: 'stat-rating' },
-  { label: 'Premium Support', value: '24/7', id: 'stat-support' },
+  { label: 'TOP SPEED', value: '325 KM/H', id: 'stat-speed' },
+  { label: '0-100 KM/H', value: '3.2 SEC', id: 'stat-accel' },
+  { label: 'HORSEPOWER', value: '640 CV', id: 'stat-power' },
+  { label: 'ENGINE', value: 'V10 HEART', id: 'stat-engine' },
 ];
 
 export const SEQUENCE_CONFIG = {
-  frameCount: 240,
+  frameCount: 31,
   path: '/images/car-sequence/',
   extension: '.jpg',
 };
